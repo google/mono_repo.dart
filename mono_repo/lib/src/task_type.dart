@@ -11,13 +11,14 @@ import 'root_config.dart';
 
 abstract class TaskType implements Comparable<TaskType> {
   static const command = _CommandTask();
+  static const testWithCoverage = _TestWithCoverageTask();
 
   static const _values = <TaskType>[
     _FormatTask(),
     _AnalyzeTask(),
     _TestTask(),
     command,
-    _TestWithCoverageTask(),
+    testWithCoverage,
   ];
 
   final String name;
@@ -127,23 +128,12 @@ class _TestWithCoverageTask extends TaskType {
     }
     return [
       'dart',
-      'pub',
-      'global',
       'run',
-      'coverage:test_with_coverage',
+      // Require >=1.16.0 for AOT SDK discovery via package:cli_util.
+      'coverage:test_with_coverage@^1.16.0',
       if (args != null) ...['--', args],
     ];
   }
-
-  @override
-  Iterable<Step> get beforeAllSteps => [
-    Step.run(
-      name: 'Activate package:coverage',
-      // Requiring the latest version of pkg:coverage as the when this
-      // feature was added.
-      run: "dart pub global activate coverage '>=1.5.0'",
-    ),
-  ];
 
   @override
   Iterable<Step> afterEachSteps(

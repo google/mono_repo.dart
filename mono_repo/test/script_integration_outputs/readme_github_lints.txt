@@ -53,9 +53,7 @@ jobs:
         with:
           persist-credentials: false
       - name: mono_repo self validate
-        run: dart pub global activate mono_repo 1.2.3
-      - name: mono_repo self validate
-        run: dart pub global run mono_repo generate --validate
+        run: dart run mono_repo@1.2.3 generate --validate
   job_002:
     name: "analyze; Dart 2.17.0; `dart analyze`"
     runs-on: ubuntu-latest

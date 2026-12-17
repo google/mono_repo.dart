@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   job_001:
-    name: "test; linux; Dart stable; `dart pub global run coverage:test_with_coverage -- --preset travis`"
+    name: "test; linux; Dart stable; `dart run coverage:test_with_coverage@^1.16.0 -- --preset travis`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -45,8 +45,6 @@ jobs:
         uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: stable
-      - name: "Activate package:coverage"
-        run: "dart pub global activate coverage '>=1.5.0'"
       - id: checkout
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -57,8 +55,8 @@ jobs:
         run: dart pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: pkg_a
-      - name: "pkg_a; dart pub global run coverage:test_with_coverage -- --preset travis"
-        run: "dart pub global run coverage:test_with_coverage -- --preset travis"
+      - name: "pkg_a; dart run coverage:test_with_coverage@^1.16.0 -- --preset travis"
+        run: "dart run coverage:test_with_coverage@^1.16.0 -- --preset travis"
         if: "always() && steps.pkg_a_pub_upgrade.conclusion == 'success'"
         working-directory: pkg_a
       - name: Upload coverage to Coveralls

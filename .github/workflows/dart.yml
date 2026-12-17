@@ -1,4 +1,4 @@
-# Created with package:mono_repo v6.9.0
+# Created with package:mono_repo v6.10.0
 name: Dart CI
 on:
   push:
@@ -565,7 +565,7 @@ jobs:
       - job_011
       - job_012
   job_015:
-    name: "test; linux; Dart dev; PKG: mono_repo; `dart pub global run coverage:test_with_coverage -- -t yaml --test-randomize-ordering-seed=random`"
+    name: "test; linux; Dart dev; PKG: mono_repo; `dart run coverage:test_with_coverage@^1.16.0 -- -t yaml --test-randomize-ordering-seed=random`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -582,8 +582,6 @@ jobs:
         uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: dev
-      - name: "Activate package:coverage"
-        run: "dart pub global activate coverage '>=1.5.0'"
       - id: checkout
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -594,8 +592,8 @@ jobs:
         run: dart pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: mono_repo
-      - name: "mono_repo; dart pub global run coverage:test_with_coverage -- -t yaml --test-randomize-ordering-seed=random"
-        run: "dart pub global run coverage:test_with_coverage -- -t yaml --test-randomize-ordering-seed=random"
+      - name: "mono_repo; dart run coverage:test_with_coverage@^1.16.0 -- -t yaml --test-randomize-ordering-seed=random"
+        run: "dart run coverage:test_with_coverage@^1.16.0 -- -t yaml --test-randomize-ordering-seed=random"
         if: "always() && steps.mono_repo_pub_upgrade.conclusion == 'success'"
         working-directory: mono_repo
       - name: Upload coverage to Coveralls
@@ -626,7 +624,7 @@ jobs:
       - job_011
       - job_012
   job_016:
-    name: "test; linux; Dart dev; PKG: mono_repo; `dart pub global run coverage:test_with_coverage -- -x yaml -P presubmit --test-randomize-ordering-seed=random`"
+    name: "test; linux; Dart dev; PKG: mono_repo; `dart run coverage:test_with_coverage@^1.16.0 -- -x yaml -P presubmit --test-randomize-ordering-seed=random`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -643,8 +641,6 @@ jobs:
         uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: dev
-      - name: "Activate package:coverage"
-        run: "dart pub global activate coverage '>=1.5.0'"
       - id: checkout
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -655,8 +651,8 @@ jobs:
         run: dart pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: mono_repo
-      - name: "mono_repo; dart pub global run coverage:test_with_coverage -- -x yaml -P presubmit --test-randomize-ordering-seed=random"
-        run: "dart pub global run coverage:test_with_coverage -- -x yaml -P presubmit --test-randomize-ordering-seed=random"
+      - name: "mono_repo; dart run coverage:test_with_coverage@^1.16.0 -- -x yaml -P presubmit --test-randomize-ordering-seed=random"
+        run: "dart run coverage:test_with_coverage@^1.16.0 -- -x yaml -P presubmit --test-randomize-ordering-seed=random"
         if: "always() && steps.mono_repo_pub_upgrade.conclusion == 'success'"
         working-directory: mono_repo
       - name: Upload coverage to Coveralls
@@ -732,7 +728,7 @@ jobs:
       - job_011
       - job_012
   job_018:
-    name: "test; linux; Dart dev; PKG: test_pkg; `dart pub global run coverage:test_with_coverage -- --test-randomize-ordering-seed=random`"
+    name: "test; linux; Dart dev; PKG: test_pkg; `dart run coverage:test_with_coverage@^1.16.0 -- --test-randomize-ordering-seed=random`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
@@ -749,8 +745,6 @@ jobs:
         uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260
         with:
           sdk: dev
-      - name: "Activate package:coverage"
-        run: "dart pub global activate coverage '>=1.5.0'"
       - id: checkout
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -761,8 +755,8 @@ jobs:
         run: dart pub upgrade
         if: "always() && steps.checkout.conclusion == 'success'"
         working-directory: test_pkg
-      - name: "test_pkg; dart pub global run coverage:test_with_coverage -- --test-randomize-ordering-seed=random"
-        run: "dart pub global run coverage:test_with_coverage -- --test-randomize-ordering-seed=random"
+      - name: "test_pkg; dart run coverage:test_with_coverage@^1.16.0 -- --test-randomize-ordering-seed=random"
+        run: "dart run coverage:test_with_coverage@^1.16.0 -- --test-randomize-ordering-seed=random"
         if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
         working-directory: test_pkg
       - name: Upload coverage to Coveralls
