@@ -9,19 +9,21 @@ Manage multiple [Dart packages] within a single repository.
 ## Installation
 
 ```console
-> dart pub global activate mono_repo
+> dart install mono_repo
 ```
 
 ## Running
 
-```console
-> dart pub global run mono_repo
-```
-
-Or, once you've [setup your PATH]:
+Once you've [setup your PATH]:
 
 ```console
 > mono_repo
+```
+
+Or, to run without installing (Dart 3.12 or later):
+
+```console
+> dart run mono_repo@
 ```
 
 Prints the following help message:
@@ -253,4 +255,4 @@ file, while allowing Dependabot to independently move various action versions
 forward as necessary.
 
 [Dart packages]: https://dart.dev/guides/libraries/create-library-packages
-[setup your PATH]: https://dart.dev/tools/pub/cmd/pub-global#running-a-script-from-your-path
+[setup your PATH]: https://dart.dev/tools/dart-install#add-installed-tools-to-your-path

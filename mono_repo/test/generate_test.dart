@@ -704,6 +704,42 @@ ${_writeScriptOutput(false)}''',
     );
   });
 
+  test('test_with_coverage warns on Dart SDK below 3.12.0', () async {
+    await d.dir('pkg_a', [
+      d.file(monoPkgFileName, r'''
+stages:
+  - test:
+    - test_with_coverage:
+      sdk: [pubspec, 3.11.0, 3.12.0, stable]
+'''),
+      d.file('pubspec.yaml', '''
+name: pkg_a
+environment:
+  sdk: ^3.8.0
+'''),
+    ]).create();
+    await d.dir('pkg_b', [
+      d.file(monoPkgFileName, r'''
+stages:
+  - test:
+    - test_with_coverage:
+      sdk: 3.10.0
+'''),
+      d.file('pubspec.yaml', '''
+name: pkg_b
+'''),
+    ]).create();
+
+    testGenerateConfig(
+      printMatcher: '''
+package:pkg_a
+package:pkg_b
+  `test_with_coverage` requires Dart 3.12.0 or later (in `pkg_a`): `3.8.0`, `3.11.0`.
+  `test_with_coverage` requires Dart 3.12.0 or later (in `pkg_b`): `3.10.0`.
+${_writeScriptOutput(false)}''',
+    );
+  });
+
   test('test_with_coverage not supported with flutter', () async {
     await d.dir('pkg_a', [
       d.file(monoPkgFileName, r'''

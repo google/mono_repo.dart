@@ -11,6 +11,7 @@ import 'package:pub_semver/pub_semver.dart';
 import 'mono_config.dart';
 import 'package_config.dart';
 import 'root_config.dart';
+import 'task_type.dart';
 import 'user_exception.dart';
 import 'version.dart';
 
@@ -35,8 +36,7 @@ String get _pkgVersion => _isTesting ? '1.2.3' : packageVersion;
 const selfValidateJobName = 'mono_repo self validate';
 
 final selfValidateCommands = [
-  'dart pub global activate mono_repo $_pkgVersion',
-  'dart pub global run mono_repo generate --validate',
+  'dart run mono_repo@$_pkgVersion generate --validate',
 ];
 
 class CIJobEntry {
@@ -72,31 +72,57 @@ Map<String, List<CIJobEntry>> groupCIJobEntries(List<CIJobEntry> jobEntries) =>
       (e) => [...e.job.groupByKeys, e.commands].join(':::'),
     );
 
+final _minTestWithCoverageSdk = Version(3, 12, 0);
+
 void validateRootConfig(RootConfig rootConfig) {
   for (var config in rootConfig) {
     final sdkConstraint = config.pubspec.environment['sdk'];
 
-    if (sdkConstraint == null) {
-      continue;
+    if (sdkConstraint != null) {
+      final disallowedExplicitVersions =
+          config.jobs
+              .map((tj) => tj.explicitSdkVersion)
+              .whereType<Version>()
+              .toSet()
+              .where((v) => !sdkConstraint.allows(v))
+              .toList()
+            ..sort();
+
+      if (disallowedExplicitVersions.isNotEmpty) {
+        final disallowedString = disallowedExplicitVersions
+            .map((v) => '`$v`')
+            .join(', ');
+        print(
+          yellow.wrap(
+            '  There are jobs defined that are not compatible with '
+            'the package SDK constraint ($sdkConstraint): $disallowedString.',
+          ),
+        );
+      }
     }
 
-    final disallowedExplicitVersions =
+    final unsupportedCoverageVersions =
         config.jobs
-            .map((tj) => tj.explicitSdkVersion)
+            .where(
+              (job) => job.tasks.any(
+                (task) => task.type == TaskType.testWithCoverage,
+              ),
+            )
+            .map((job) => job.explicitSdkVersion)
             .whereType<Version>()
+            .where((v) => v < _minTestWithCoverageSdk)
             .toSet()
-            .where((v) => !sdkConstraint.allows(v))
             .toList()
           ..sort();
 
-    if (disallowedExplicitVersions.isNotEmpty) {
-      final disallowedString = disallowedExplicitVersions
+    if (unsupportedCoverageVersions.isNotEmpty) {
+      final unsupportedString = unsupportedCoverageVersions
           .map((v) => '`$v`')
           .join(', ');
       print(
         yellow.wrap(
-          '  There are jobs defined that are not compatible with '
-          'the package SDK constraint ($sdkConstraint): $disallowedString.',
+          '  `test_with_coverage` requires Dart $_minTestWithCoverageSdk or '
+          'later (in `${config.relativePath}`): $unsupportedString.',
         ),
       );
     }

@@ -54,6 +54,7 @@ key: |-
       'actions/checkout@v2',
       'pub global activate mono_repo 3.1.0-beta.2-dev',
       'pub global run mono_repo generate --validate',
+      'dart run mono_repo@3.1.0-beta.2-dev generate --validate',
     ]) {
       _testRoundTrip(entry, expectedEncoding: entry);
     }

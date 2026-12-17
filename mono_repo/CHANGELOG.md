@@ -1,3 +1,15 @@
+## 6.10.0
+
+- Replace `dart pub global` with `dart run <package>@` in generated
+  `self_validate` (`dart run mono_repo@<version> generate --validate`) and
+  `test_with_coverage` (`dart run coverage:test_with_coverage@^1.16.0`) jobs.
+  Both now require Dart 3.12 or later in the generated job,
+  `test_with_coverage` no longer emits a separate activation step, and
+  `mono_repo generate` warns when `test_with_coverage` is configured for a
+  Dart SDK below 3.12.0.
+- Update `README.md` installation and usage instructions to use `dart install`
+  and `dart run mono_repo@`.
+
 ## 6.9.0
 
 - Change the default top-level workflow `permissions` from `read-all` to
