@@ -38,23 +38,23 @@ permissions:
 
 jobs:
   job_001:
-    name: "smoke_test; linux; Dart 2.16.0; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
+    name: "smoke_test; linux; Dart 3.10.0; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
     runs-on: ubuntu-latest
     steps:
       - name: Cache Pub hosted dependencies
         uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7
         with:
           path: "~/.pub-cache/hosted"
-          key: "os:ubuntu-latest;pub-cache-hosted;sdk:2.16.0;packages:test_pkg;commands:format-analyze_0"
+          key: "os:ubuntu-latest;pub-cache-hosted;sdk:3.10.0;packages:test_pkg;commands:format-analyze_0"
           restore-keys: |-
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.16.0;packages:test_pkg
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.16.0
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.10.0;packages:test_pkg
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.10.0
             os:ubuntu-latest;pub-cache-hosted
             os:ubuntu-latest
       - name: Setup Dart SDK
         uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91
         with:
-          sdk: "2.16.0"
+          sdk: "3.10.0"
       - id: checkout
         name: Checkout repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -74,78 +74,6 @@ jobs:
         if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
         working-directory: test_pkg
   job_002:
-    name: "smoke_test; linux; Dart 2.17.0-69.1.beta; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Cache Pub hosted dependencies
-        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7
-        with:
-          path: "~/.pub-cache/hosted"
-          key: "os:ubuntu-latest;pub-cache-hosted;sdk:2.17.0-69.1.beta;packages:test_pkg;commands:format-analyze_0"
-          restore-keys: |-
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.17.0-69.1.beta;packages:test_pkg
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.17.0-69.1.beta
-            os:ubuntu-latest;pub-cache-hosted
-            os:ubuntu-latest
-      - name: Setup Dart SDK
-        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91
-        with:
-          sdk: "2.17.0-69.1.beta"
-      - id: checkout
-        name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          persist-credentials: false
-      - id: test_pkg_pub_upgrade
-        name: test_pkg; dart pub upgrade
-        run: dart pub upgrade
-        if: "always() && steps.checkout.conclusion == 'success'"
-        working-directory: test_pkg
-      - name: "test_pkg; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
-        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
-        working-directory: test_pkg
-      - name: "test_pkg; dart analyze --fatal-infos ."
-        run: dart analyze --fatal-infos .
-        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
-        working-directory: test_pkg
-  job_003:
-    name: "smoke_test; linux; Dart 2.18.0-106.0.dev; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
-    runs-on: ubuntu-latest
-    steps:
-      - name: Cache Pub hosted dependencies
-        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7
-        with:
-          path: "~/.pub-cache/hosted"
-          key: "os:ubuntu-latest;pub-cache-hosted;sdk:2.18.0-106.0.dev;packages:test_pkg;commands:format-analyze_0"
-          restore-keys: |-
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.18.0-106.0.dev;packages:test_pkg
-            os:ubuntu-latest;pub-cache-hosted;sdk:2.18.0-106.0.dev
-            os:ubuntu-latest;pub-cache-hosted
-            os:ubuntu-latest
-      - name: Setup Dart SDK
-        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91
-        with:
-          sdk: "2.18.0-106.0.dev"
-      - id: checkout
-        name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          persist-credentials: false
-      - id: test_pkg_pub_upgrade
-        name: test_pkg; dart pub upgrade
-        run: dart pub upgrade
-        if: "always() && steps.checkout.conclusion == 'success'"
-        working-directory: test_pkg
-      - name: "test_pkg; dart format --output=none --set-exit-if-changed ."
-        run: "dart format --output=none --set-exit-if-changed ."
-        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
-        working-directory: test_pkg
-      - name: "test_pkg; dart analyze --fatal-infos ."
-        run: dart analyze --fatal-infos .
-        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
-        working-directory: test_pkg
-  job_004:
     name: "smoke_test; linux; Dart 3.12.0; PKG: mono_repo; `dart analyze`"
     runs-on: ubuntu-latest
     steps:
@@ -177,6 +105,78 @@ jobs:
         run: dart analyze
         if: "always() && steps.mono_repo_pub_upgrade.conclusion == 'success'"
         working-directory: mono_repo
+  job_003:
+    name: "smoke_test; linux; Dart 3.15.0-235.2.beta; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cache Pub hosted dependencies
+        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: "~/.pub-cache/hosted"
+          key: "os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-235.2.beta;packages:test_pkg;commands:format-analyze_0"
+          restore-keys: |-
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-235.2.beta;packages:test_pkg
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-235.2.beta
+            os:ubuntu-latest;pub-cache-hosted
+            os:ubuntu-latest
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91
+        with:
+          sdk: "3.15.0-235.2.beta"
+      - id: checkout
+        name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - id: test_pkg_pub_upgrade
+        name: test_pkg; dart pub upgrade
+        run: dart pub upgrade
+        if: "always() && steps.checkout.conclusion == 'success'"
+        working-directory: test_pkg
+      - name: "test_pkg; dart format --output=none --set-exit-if-changed ."
+        run: "dart format --output=none --set-exit-if-changed ."
+        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
+        working-directory: test_pkg
+      - name: "test_pkg; dart analyze --fatal-infos ."
+        run: dart analyze --fatal-infos .
+        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
+        working-directory: test_pkg
+  job_004:
+    name: "smoke_test; linux; Dart 3.15.0-253.0.dev; PKG: test_pkg; `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos .`"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cache Pub hosted dependencies
+        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: "~/.pub-cache/hosted"
+          key: "os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-253.0.dev;packages:test_pkg;commands:format-analyze_0"
+          restore-keys: |-
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-253.0.dev;packages:test_pkg
+            os:ubuntu-latest;pub-cache-hosted;sdk:3.15.0-253.0.dev
+            os:ubuntu-latest;pub-cache-hosted
+            os:ubuntu-latest
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91
+        with:
+          sdk: "3.15.0-253.0.dev"
+      - id: checkout
+        name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - id: test_pkg_pub_upgrade
+        name: test_pkg; dart pub upgrade
+        run: dart pub upgrade
+        if: "always() && steps.checkout.conclusion == 'success'"
+        working-directory: test_pkg
+      - name: "test_pkg; dart format --output=none --set-exit-if-changed ."
+        run: "dart format --output=none --set-exit-if-changed ."
+        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
+        working-directory: test_pkg
+      - name: "test_pkg; dart analyze --fatal-infos ."
+        run: dart analyze --fatal-infos .
+        if: "always() && steps.test_pkg_pub_upgrade.conclusion == 'success'"
+        working-directory: test_pkg
   job_005:
     name: "smoke_test; linux; Flutter beta; PKG: test_flutter_pkg; `dart format --output=none --set-exit-if-changed .`, `flutter analyze --fatal-infos .`"
     runs-on: ubuntu-latest
