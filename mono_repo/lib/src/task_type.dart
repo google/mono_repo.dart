@@ -126,23 +126,14 @@ class _TestWithCoverageTask extends TaskType {
       );
     }
     return [
-      'dart',
-      'pub',
-      'global',
-      'run',
-      'coverage:test_with_coverage',
+      'test_with_coverage',
       if (args != null) ...['--', args],
     ];
   }
 
   @override
   Iterable<Step> get beforeAllSteps => [
-    Step.run(
-      name: 'Activate package:coverage',
-      // Requiring the latest version of pkg:coverage as the when this
-      // feature was added.
-      run: "dart pub global activate coverage '>=1.5.0'",
-    ),
+    Step.run(name: 'Install package:coverage', run: 'dart install coverage'),
   ];
 
   @override

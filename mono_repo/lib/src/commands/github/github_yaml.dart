@@ -482,7 +482,7 @@ Step _cacheEntries(
   ];
 
   // Just caching the `hosted` directory because caching git dependencies or
-  // activated packages can cause problems.
+  // installed packages can cause problems.
   const pubCacheHosted = '~/.pub-cache/hosted';
 
   return ActionInfo.cache.usage(

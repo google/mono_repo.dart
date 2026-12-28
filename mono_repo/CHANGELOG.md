@@ -1,3 +1,19 @@
+## 7.0.0-beta.1
+
+- **BREAKING**: Switched from `dart pub global activate` to `dart install`, and
+  from `dart pub global run` to `dart run <package>@`.
+- **BREAKING**: Requires Dart 3.12 or later (to get needed `dart install` / 
+  `dart run @` support).
+- **BREAKING**: `self_validate` now runs
+  `dart run mono_repo@<version> generate --validate` instead of
+  `dart pub global activate` and `dart pub global run`.
+- **BREAKING**: `test_with_coverage` now installs `package:coverage` with
+  `dart install coverage` and runs `test_with_coverage` directly instead of
+  using `dart pub global`.
+- Updated default `dart-lang/setup-dart` action to `v1.9.0` (adds the
+  `dart install` bin directory to `PATH`).
+- Updated documentation to use `dart install` and `dart run @`.
+
 ## 6.9.0
 
 - Change the default top-level workflow `permissions` from `read-all` to

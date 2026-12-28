@@ -34,9 +34,8 @@ String get _pkgVersion => _isTesting ? '1.2.3' : packageVersion;
 
 const selfValidateJobName = 'mono_repo self validate';
 
-final selfValidateCommands = [
-  'dart pub global activate mono_repo $_pkgVersion',
-  'dart pub global run mono_repo generate --validate',
+List<String> get selfValidateCommands => [
+  'dart run mono_repo@$_pkgVersion generate --validate',
 ];
 
 class CIJobEntry {

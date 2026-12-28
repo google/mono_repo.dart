@@ -6,6 +6,7 @@
 @OnPlatform({'windows': Skip('Cant run shell scripts on windows')})
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:io/ansi.dart';
@@ -45,6 +46,7 @@ void main() {
   group('golden path', skip: 'Need to figure out why this fails on linux!', () {
     late String repoPath;
     late String pkgAPath;
+    late String monoRepoTarget;
     String pkgBPath;
 
     setUpAll(() async {
@@ -99,14 +101,8 @@ environment:
         'pub',
         'get',
       ], workingDirectory: pkgAPath);
-      await Process.run(Executable.dart.path, [
-        'pub',
-        'global',
-        'activate',
-        '-s',
-        'path',
-        Directory.current.path,
-      ]);
+      monoRepoTarget =
+          'mono_repo@${jsonEncode({'path': Directory.current.path})}';
     });
 
     tearDownAll(() {
@@ -115,10 +111,8 @@ environment:
 
     test('runs all tasks and packages', () async {
       final result = await Process.run(Executable.dart.path, [
-        'pub',
-        'global',
         'run',
-        'mono_repo',
+        monoRepoTarget,
         'presubmit',
         '--sdk=dev',
       ], workingDirectory: repoPath);
@@ -151,10 +145,8 @@ pkg_b
 
     test('can filter by package', () async {
       final result = await Process.run(Executable.dart.path, [
-        'pub',
-        'global',
         'run',
-        'mono_repo',
+        monoRepoTarget,
         'presubmit',
         '--sdk=dev',
         '-p',
@@ -176,10 +168,8 @@ pkg_b
 
     test('can filter by task', () async {
       final result = await Process.run(Executable.dart.path, [
-        'pub',
-        'global',
         'run',
-        'mono_repo',
+        monoRepoTarget,
         'presubmit',
         '--sdk=dev',
         '-t',
@@ -220,10 +210,8 @@ pkg_b
         final result = await Process.run(
           Executable.dart.path,
           [
-            'pub',
-            'global',
             'run',
-            'mono_repo',
+            monoRepoTarget,
             'presubmit',
             '--sdk=dev',
             '-t',
