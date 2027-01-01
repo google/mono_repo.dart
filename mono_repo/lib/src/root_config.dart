@@ -78,6 +78,8 @@ class RootConfig extends ListBase<PackageConfig> {
       final dirs = directory.listSync().whereType<Directory>().toList()
         ..sort((a, b) => a.path.compareTo(b.path));
       for (var subdir in dirs) {
+        if (p.basename(subdir.path).startsWith('.')) continue;
+
         final relativeSubDirPath = p.relative(subdir.path, from: rootDirectory);
 
         final pkgConfig = _packageConfigFromDir(
